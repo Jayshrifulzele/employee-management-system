@@ -1,0 +1,117 @@
+{
+  "appTitle": "Employee Management",
+  
+
+  "dashboard": "Dashboard",
+  "employees" : "Employees",
+
+  "employeeMangement": "Employee Management",
+  "addressMangement" : "Address Management",
+  
+  "add": "Add",
+  "edit": "Edit",
+  "view": "View",
+  "deleting": "Deleting...",
+  "totalSalary": "Total Salary",
+
+  "searchEmployee": "Search employee...",
+  "searchAddress": "Search Address...",
+  "salaryAbove": "Show salary above",
+
+  "totalEmployee": "Total Employee ",
+  "selectedAddress": "Selected Address",
+  "totalAddress": "Total Address",
+  "selectedEmployee": "Selected Employee ",
+
+  "name": "Name",
+  "dob": "DOB",
+  "age": "Age",
+  "email": "Email",
+  "salary": "Salary",
+  "department": "Department",
+  "country": "Country",
+  "state": "State",
+  "city": "City",
+  
+
+
+  "noEmployeesFound": "No employees found",
+  "noAddressFound": "No address found",
+
+  "rowsPerPage": "Rows per page",
+  "previous": "Previous",
+  "next": "Next",
+  "page": "Page",
+  "of": "of",
+  "confirmDelete": "Confirm Delete",
+  "deleteOneMessage": "Are you sure you want to delete this employee?",
+  "deleteManyMessage": "Are you sure you want to delete these employees?",
+  "this": "this",
+  "these": "these",
+  "cancel" : "Cancel",
+  "delete": "Delete",
+  "back": "Back",
+  
+  "employeeNotFound": "Employee not found",
+  "addresses": "Addresses",
+  "noAddress": "No address added for this employee",
+
+  "addEmployee" : "Add Employee",
+  "editEmployee" : "Edit Employee",
+  "employeeDetails": "Employee Details",
+  "addAddress": "Add Address",
+  "editAddress": "Edit Address",
+  "addressDetails": "Address Details",
+
+  "save": "Save",
+  "saving": "Saving...",
+  "employeeAdded": "Employee added successfully!",
+  "addEmployeeError": "Failed to add employee. Please try again.",
+
+
+  "enterName": "Enter name",
+  "autoFromDob": "Auto from DOB",
+  "enterMonthlySalary": "Enter monthly salary",
+  "selectDepartment": "Select department",
+  "selectCity": "Select city",
+
+ 
+  "updating": "Updating...",
+  "update": "Update",
+
+  "hr": "HR",
+  "it": "IT",
+  "sales": "Sales",
+  "accounting": "Accounting",
+  "mumbai": "Mumbai",
+  "delhi": "Delhi",
+  "bangalore": "Bangalore",
+  "pune": "Pune",
+  "nagpur": "Nagpur",
+  "kolkata": "Kolkata",
+  "hyderabad": "Hyderabad",
+
+
+"dashboardTitle": "Employee Dashboard",
+"dashboardWelcome": "Welcome back! Here's your employee overview.",
+"totalEmployees": "Total Employees",
+"averageSalary": "Average Salary",
+"totalDepartments": "Total Departments",
+"registeredEmployees": "Registered employees",
+"monthlySalary": "Monthly salary",
+"averageMonthlySalary": "Average monthly salary",
+"activeDepartments": "Active departments",
+"employeesByDepartment": "Employees by Department",
+"departmentDistribution": "Employee distribution across departments",
+"employeesByCity": "Employees by City",
+"cityDistribution": "Employee distribution across cities",
+"noDepartmentData": "No department data available",
+"noCityData": "No city data available",
+"recentEmployees": "Recent Employees",
+"latestFiveEmployees": "Latest 5 added employees",
+"viewAllEmployees": "View All Employees",
+"employeeName": "Employee Name",
+"joiningDate": "Joining Date",
+"noRecentEmployees": "No recent employees found"
+ 
+}

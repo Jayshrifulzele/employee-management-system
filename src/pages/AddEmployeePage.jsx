@@ -1,0 +1,164 @@
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useEmployee } from "../hooks/useEmployee";
+import { validateEmployee } from "../utils/employeeValidators";
+import { calculateAge } from "../utils/formatters";
+import EmployeeFormFields from "../components/EmployeeFormFields";
+import { useTranslation } from 'react-i18next'
+
+const emptyForm = {
+    name: "",
+    dob: "",
+    age: "",
+    salary: "",
+    email: "",
+    department: "",
+    country: "",
+    state: "",
+    city: ""
+};
+
+function AddEmployeePage() {
+    const navigate = useNavigate();
+    const { t } = useTranslation();
+    const { addEmployee } = useEmployee();
+
+    const [formData, setFormData] = useState(emptyForm);
+    const [errors, setErrors] = useState({});
+    const [submitError, setSubmitError] = useState("");
+    const [saving, setSaving] = useState(false);
+
+    const handleFieldChange = (name, value) => {
+        setSubmitError("");
+
+        if (name === "dob") {
+            setFormData((prev) => ({
+                ...prev,
+                dob: value,
+                age: calculateAge(value)
+            }));
+        } else {
+            setFormData((prev) => ({
+                ...prev,
+                [name]: value
+            }));
+        }
+    };
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        const newErrors = validateEmployee(formData);
+        setErrors(newErrors);
+        setSubmitError("");
+
+        const hasErrors = Object.values(newErrors).some(
+            (error) => error !== null
+        );
+
+        if (hasErrors) return;
+
+        try {
+            setSaving(true);
+
+            await addEmployee(formData);
+
+            sessionStorage.setItem(
+                "employeeSuccessMessage",
+                t('employeeAdded')
+            );
+
+            navigate("/employees");
+        } catch (err) {
+            setSubmitError(
+                err.message || t('addEmployeeError')
+            );
+        } finally {
+            setSaving(false);
+        }
+    };
+
+    return (
+        <div className="bg-light min-vh-100">
+            <div className="container py-4" style={{ maxWidth: "800px" }}>
+
+                {/* BACK BUTTON */}
+                <button
+                    type="button"
+                    className="btn btn-outline-secondary btn-sm mb-3"
+                    onClick={() => navigate("/employees")}
+                    disabled={saving}
+                >
+                    ← {t('back')}
+                </button>
+
+                {/* FORM CARD */}
+                <form onSubmit={handleSubmit} noValidate>
+                    <div className="card border border-secondary-subtle rounded-4 overflow-hidden">
+
+                        {/* HEADER */}
+                        <div className="card-header bg-white py-3 px-4">
+                            <h5 className="mb-0 fw-semibold">{t('addEmployee')}</h5>
+                        </div>
+
+                        {/* BODY */}
+                        <div className="card-body p-4">
+                            {submitError && (
+                                <div className="alert alert-danger alert-dismissible" role="alert">
+                                    {submitError}
+                                    <button
+                                        type="button"
+                                        className="btn-close"
+                                        aria-label="Close"
+                                        onClick={() => setSubmitError("")}
+                                    ></button>
+                                </div>
+                            )}
+
+                            <EmployeeFormFields
+                                formData={formData}
+                                errors={errors}
+                                onFieldChange={handleFieldChange}
+                            />
+
+                            <div className="mt-3">
+  <label className="form-label fw-semibold">Login password (optional)</label>
+  <input
+    type="password"
+    className="form-control"
+    autoComplete="new-password"
+    value={formData.password || ""}
+    onChange={(e) => handleFieldChange("password", e.target.value)}
+  />
+</div>
+                        </div>
+
+                        
+
+                        {/* FOOTER */}
+                        <div className="card-footer bg-white py-3 px-4 d-flex justify-content-start gap-2">
+                            <button
+                                type="button"
+                                className="btn btn-outline-secondary px-4"
+                                onClick={() => navigate("/employees")}
+                                disabled={saving}
+                            >
+                                {t('cancel')}
+                            </button>
+
+                            <button
+                                type="submit"
+                                className="btn btn-primary px-4"
+                                disabled={saving}
+                            >
+                                {saving ? t('saving') : t('save')}
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    );
+}
+
+export default AddEmployeePage;

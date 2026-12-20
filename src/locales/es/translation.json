@@ -1,0 +1,68 @@
+{
+  "appTitle": "Gestión de empleados",
+  "addressMangement": "gestión de direcciones",
+  "dashboard": "panel",
+  "employees": "Empleados",
+
+  "add": "Agregar",
+  "edit": "Editar",
+  "view": "Ver",
+  "deleting": "Eliminando...",
+
+  "totalSalary": "Salario total",
+  "searchEmployee": "Buscar empleado...",
+  "searchAddress": "dirección de búsqueda...",
+  "salaryAbove": "Mostrar salarios superiores a",
+  "totalEmployee": "Total de empleados",
+  "selectedEmployee": "Empleados seleccionados",
+
+  "name": "Nombre",
+  "dob": "Fecha de nacimiento",
+  "age": "Edad",
+  "email": "Correo electrónico",
+  "salary": "Salario",
+  "department": "Departamento",
+  "city": "Ciudad",
+  "noEmployeesFound": "No se encontraron empleados",
+  "rowsPerPage": "Filas por página",
+  "previous": "Anterior",
+  "next": "Siguiente",
+  "page": "Página",
+  "of": "de",
+
+  "confirmDelete": "Confirmar eliminación",
+  "deleteOneMessage": "¿Está seguro de que desea eliminar a este empleado?",
+  "deleteManyMessage": "¿Está seguro de que desea eliminar a estos empleados?",
+  "this": "este",
+  "these": "estos",
+  "cancel": "Cancelar",
+  "delete": "Eliminar",
+  "back": "Volver",
+  "employeeDetails": "Detalles del empleado",
+  "employeeNotFound": "No se encontró el empleado",
+  "addresses": "Direcciones",
+  "noAddress": "No se ha agregado ninguna dirección para este empleado",
+
+  "addEmployee": "Agregar empleado",
+  "addAddress": "agregar dirección",
+  "editAddress": "editar dirección",
+  "addressDetails": "detalles de la dirección",
+
+  "save": "Guardar",
+  "saving": "Guardando...",
+  "employeeAdded": "¡Empleado agregado correctamente!",
+  "addEmployeeError": "No se pudo agregar el empleado. Inténtelo de nuevo.",
+
+  "enterName": "Ingrese el nombre",
+  "autoFromDob": "Automático según la fecha de nacimiento",
+  "enterMonthlySalary": "Ingrese el salario mensual",
+  "selectDepartment": "Seleccione un departamento",
+  "selectCity": "Seleccione una ciudad",
+
+  "editEmployee": "Editar empleado",
+  "updating": "Actualizando...",
+  "update": "Actualizar"
+
+  
+ 
+}
