@@ -7,6 +7,15 @@ import { rateLimit } from "express-rate-limit"; //Login attempts limit create
 
 const router = express.Router();
 
+const isProduction = process.env.NODE_ENV === "production";
+
+const cookieOptions = {
+  httpOnly: true,
+  secure: isProduction,
+  sameSite: isProduction ? "none" : "strict",
+  path: "/api/auth",
+};
+
 const loginLimiter = rateLimit({
   windowMs: 1 * 60 * 1000,
   limit: 5,
@@ -59,13 +68,10 @@ router.post("/login", loginLimiter, async (req, res) => {
       { expiresIn: "7d" }
     );
 
-    res.cookie("refreshToken", refreshToken, {
-      httpOnly: true,
-      secure: false,
-      sameSite: "strict",
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-      path: "/api/auth"
-    });
+   res.cookie("refreshToken", refreshToken, {
+  ...cookieOptions,
+  maxAge: 7 * 24 * 60 * 60 * 1000,
+});
 
     res.json({ message: "Login successful", token, role });
 
@@ -112,12 +118,7 @@ router.post("/refresh", async (req, res) => {
 
 // Logout
 router.post("/logout", (req, res) => {
-  res.clearCookie("refreshToken", {
-    httpOnly: true,
-    secure: false,
-    sameSite: "strict",
-    path: "/api/auth"
-  });
+  res.clearCookie("refreshToken", cookieOptions);
 
   res.json({ message: "Logout successful" });
 });
