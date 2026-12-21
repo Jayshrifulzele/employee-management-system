@@ -2,6 +2,10 @@
 
 A full-stack web application to manage employees and their addresses, with **role-based login** for Admin and Employee users.
 
+ 🔗 **Live Demo:** [https://employee-management-system-beta-lilac.vercel.app](https://employee-management-system-beta-lilac.vercel.app)
+
+>  Note: The backend runs on a free server, so the first load may take up to 50 seconds.
+
 ## Screenshots
 
 ![Login](screenshorts/login.png)
