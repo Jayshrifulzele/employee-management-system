@@ -2,9 +2,9 @@
 
 A full-stack web application to manage employees and their addresses, with **role-based login** for Admin and Employee users.
 
- 🔗 **Live Demo:** [https://employee-management-system-beta-lilac.vercel.app](https://employee-management-system-beta-lilac.vercel.app)
+🔗 **Live Demo:** [https://employee-management-system-beta-lilac.vercel.app](https://employee-management-system-beta-lilac.vercel.app)
 
->  Note: The backend runs on a free server, so the first load may take up to 50 seconds.
+> Note: The backend runs on a free server, so the first load may take up to 50 seconds.
 
 ## Screenshots
 
@@ -21,18 +21,18 @@ A full-stack web application to manage employees and their addresses, with **rol
 - Employee and Address **CRUD** (add, view, edit, delete)
 - Dashboard with employee statistics and charts (Recharts)
 - Search, salary filter, sorting and pagination
-- Cascading **Country → State → City** dropdowns
+- Cascading **cities → State → City** dropdowns
 - Multi-language UI: English, Hindi, Marathi, Spanish (i18next)
 - Login rate limiting, protected routes and backend role checks
 
 ## Roles
 
-| Feature | Admin | Employee |
-|---|---|---|
-| Login | Yes | Yes |
-| Dashboard | Yes | No |
-| Manage employees and addresses | Yes | No |
-| View own profile and address | No | Yes |
+| Feature                        | Admin | Employee |
+| ------------------------------ | ----- | -------- |
+| Login                          | Yes   | Yes      |
+| Dashboard                      | Yes   | No       |
+| Manage employees and addresses | Yes   | No       |
+| View own profile and address   | No    | Yes      |
 
 Role checks happen on **both** the frontend (protected routes) and the backend (middleware), so API calls are protected even if the frontend is bypassed.
 
@@ -62,36 +62,40 @@ Role checks happen on **both** the frontend (protected routes) and the backend (
 
 ## API Overview
 
-| Method | Endpoint | Access |
-|---|---|---|
-| POST | `/api/auth/login` | Public |
-| POST | `/api/auth/refresh` | Logged-in user |
-| POST | `/api/auth/logout` | Logged-in user |
-| GET, POST | `/api/employees` | Admin |
-| PUT, DELETE | `/api/employees/:id` | Admin |
-| GET | `/api/employees/stats` | Admin |
-| GET, POST, PUT, DELETE | `/api/addresses` | Admin |
-| GET | `/api/me` | Employee |
+| Method                 | Endpoint               | Access         |
+| ---------------------- | ---------------------- | -------------- |
+| POST                   | `/api/auth/login`      | Public         |
+| POST                   | `/api/auth/refresh`    | Logged-in user |
+| POST                   | `/api/auth/logout`     | Logged-in user |
+| GET, POST              | `/api/employees`       | Admin          |
+| PUT, DELETE            | `/api/employees/:id`   | Admin          |
+| GET                    | `/api/employees/stats` | Admin          |
+| GET, POST, PUT, DELETE | `/api/addresses`       | Admin          |
+| GET                    | `/api/me`              | Employee       |
 
 ## Getting Started
 
 ### Prerequisites
+
 - Node.js
 - A MongoDB database (local or MongoDB Atlas)
 
 ### 1. Clone the repository
+
 ```bash
 git clone https://github.com/jayshrifulzele/employee-management-system.git
 cd employee-management-system
 ```
 
 ### 2. Run the backend
+
 ```bash
 cd server
 npm install
 ```
 
 Create a `server/.env` file:
+
 ```
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
@@ -102,13 +106,16 @@ ADMIN_PASSWORD=your_admin_password
 ```
 
 Create the first admin account (run once), then start the server:
+
 ```bash
 node scripts/createAdmin.js
 npm run dev
 ```
 
 ### 3. Run the frontend
+
 From the project root, in a new terminal:
+
 ```bash
 npm install
 npm run dev

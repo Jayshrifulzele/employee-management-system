@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom';
 import { useEmployee } from '../hooks/useEmployee'
 import { useAddress } from '../hooks/useAddress'
@@ -10,7 +10,16 @@ function ViewEmployeePage() {
     const navigate = useNavigate();
     const { getEmployeeById } = useEmployee();
     const { addresses } = useAddress();
-    const employee = getEmployeeById(id);
+    const [employee, setEmployee] = useState(null);
+    const [loading, setLoading] = useState(true);
+
+    // Page khulte hi employee lao: GET /api/employees/:id
+    useEffect(() => {
+        getEmployeeById(id)
+            .then(setEmployee)
+            .catch(() => setEmployee(null))
+            .finally(() => setLoading(false));
+    }, [id, getEmployeeById]);
     const { t } = useTranslation();
 
     // Generate employee initials
@@ -38,6 +47,10 @@ function ViewEmployeePage() {
             {t('back')}
         </button>
     );
+
+    if (loading) {
+        return <p className="text-center text-muted py-5">Loading...</p>;
+    }
 
     if (!employee) {
         return (
@@ -146,7 +159,7 @@ function ViewEmployeePage() {
                                         <div className="text-break">
                                             <div className="fw-semibold">{address.street}</div>
                                             <div className="text-secondary small">
-                                                {address.city}, {address.state}, {address.country} - {address.pincode}
+                                                {address.city}, {address.state}, {address.cities} - {address.pincode}
                                             </div>
                                         </div>
                                     </li>

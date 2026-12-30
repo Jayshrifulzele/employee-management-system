@@ -37,4 +37,3 @@ const totalSalary = employees.reduce((total, emp) => {
 }
 
 
-

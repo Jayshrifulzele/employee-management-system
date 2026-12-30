@@ -9,7 +9,7 @@ import { useTranslation } from "react-i18next";
 const emptyForm = {
   employeeId: "",
   street: "",
-  country: "",
+  cities: "",
   state: "",
   city: "",
   pincode: "",
@@ -20,23 +20,29 @@ function EditAddressPage() {
   const navigate = useNavigate();
   const { t } = useTranslation();
 
-  const { addresses, getAddressById, editAddress } = useAddress();
+  const { getAddressById, editAddress } = useAddress();
   const { employees } = useEmployee();
 
-  const existingAddress = getAddressById(id);
+  const [existingAddress, setExistingAddress] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   const [formData, setFormData] = useState(emptyForm);
   const [errors, setErrors] = useState({});
 
+  // Page khulte hi address lao: GET /api/addresses/:id
   useEffect(() => {
-    if (existingAddress) {
-      setFormData({
-        ...emptyForm,
-        ...existingAddress,
-        employeeId: String(existingAddress.employeeId ?? ""),
-      });
-    }
-  }, [existingAddress]);
+    getAddressById(id)
+      .then((address) => {
+        setExistingAddress(address);
+        setFormData({
+          ...emptyForm,
+          ...address,
+          employeeId: String(address.employeeId ?? ""),
+        });
+      })
+      .catch(() => setExistingAddress(null))
+      .finally(() => setLoading(false));
+  }, [id, getAddressById]);
 
   const handleFieldChange = (name, value) => {
     setFormData((prev) => ({
@@ -70,7 +76,7 @@ function EditAddressPage() {
     }
   };
 
-  if (!addresses.length) {
+  if (loading) {
     return (
       <div className="bg-light min-vh-100">
         <div className="container py-4" style={{ maxWidth: "800px" }}>

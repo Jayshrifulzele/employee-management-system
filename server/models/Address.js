@@ -12,18 +12,21 @@ const addressSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
-    city: {
-      type: String,
+    countryId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Country",
       required: true,
       trim: true,
     },
-    state: {
-      type: String,
+    stateId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "State",
       required: true,
       trim: true,
     },
-    country: {
-      type: String,
+    cityId: {
+       type: mongoose.Schema.Types.ObjectId,
+       ref: "City",
       required: true,
       trim: true,
     },

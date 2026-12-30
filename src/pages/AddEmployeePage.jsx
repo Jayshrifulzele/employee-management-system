@@ -13,9 +13,9 @@ const emptyForm = {
     salary: "",
     email: "",
     department: "",
-    country: "",
-    state: "",
-    city: ""
+    countryId: "",
+    stateId: "",
+    cityIdy: ""
 };
 
 function AddEmployeePage() {

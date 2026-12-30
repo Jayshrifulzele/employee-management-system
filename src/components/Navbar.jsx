@@ -38,6 +38,9 @@ function Navbar() {
       <NavLink to="/" className={linkClass}>{t('dashboard')}</NavLink>
       <NavLink to="/employees" end className={linkClass}>{t('employees')}</NavLink>
       <NavLink to="/addresses" className={linkClass}>{t('addresses')}</NavLink>
+      <NavLink to="/countries" className={linkClass}>{t('countries')}</NavLink>
+      <NavLink to="/state" className={linkClass}>{t('state')}</NavLink> 
+      <NavLink to="/cities" className={linkClass}>{t('citie')}</NavLink>
     </>
   )}
        </div>

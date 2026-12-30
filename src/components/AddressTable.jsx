@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 const columns = [
   ["street", "Street"],
-  ["country", "Country"],
+  ["cities", "cities"],
   ["state", "State"],
   ["city", "City"],
   ["pincode", "Pincode"]

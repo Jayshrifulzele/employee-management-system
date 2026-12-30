@@ -4,6 +4,9 @@ import dotenv from "dotenv";
 import connectDB from "./config/db.js";
 import employeeRoutes from "./routes/employees.js";
 import addressRoutes from "./routes/addresses.js";
+import countryRoutes from "./routes/countries.js"
+import stateRoutes from "./routes/state.js"
+import citieRoutes from "./routes/citie.js"
 import authRoutes from "./routes/auth.js";
 import meRoutes from "./routes/me.js";
 import authMiddleware, { requireRole } from "./middleware/authMiddleware.js";
@@ -28,6 +31,9 @@ app.use(cookieParser());
 // It is used to register middleware or connect routes to Express application
 app.use("/api/employees", authMiddleware, requireRole("admin"), employeeRoutes);
 app.use("/api/addresses", authMiddleware, requireRole("admin"), addressRoutes);
+app.use("/api/countries", authMiddleware, requireRole("admin"), countryRoutes );
+app.use("/api/states", authMiddleware, requireRole("admin"), stateRoutes );
+app.use("/api/cities",  authMiddleware, requireRole("admin"), citieRoutes)
 app.use("/api/me", authMiddleware, requireRole("employee"), meRoutes);
 app.use("/api/auth", authRoutes);
 app.get("/", (req, res) => {

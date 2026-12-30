@@ -16,6 +16,19 @@ import AddressListPage from "./pages/AddressListPage";
 import AddAddressPage from "./pages/AddAddressPage";
 import EditAddressPage from "./pages/EditAddressPage";
 import ViewAddressPage from "./pages/ViewAddressPage";
+
+import CountryListPage from "./pages/CountryListPage";
+import AddCountryPage from "./pages/AddCountryPage";
+import EditCountryPage from "./pages/EditCountryPage";
+
+import StateListPage from "./pages/StateListPage";
+import AddStatePage from "./pages/AddStatePage";
+import EditStatePage from "./pages/EditStatePage";
+
+import CitiesListPage from "./pages/CitiesListPage";
+import AddCitiesPage from "./pages/AddCitiesPage";
+import EditCitiesPage from "./pages/EditCitiesPage";
+
 import DashboardPage from "./pages/DashboardPage";
 import MyProfilePage from "./pages/MyProfilePage";
 
@@ -49,7 +62,22 @@ function App() {
           <Route path="/addresses/add" element={<AddAddressPage />} />
           <Route path="/addresses/edit/:id" element={<EditAddressPage />} />
           <Route path="/addresses/view/:id" element={<ViewAddressPage />} />
-          </Route>
+
+          <Route path="/countries" element={<CountryListPage/>}/>
+          <Route path="/countries/add" element={<AddCountryPage/>}/>
+          <Route path="/countries/edit/:id" element={<EditCountryPage/>}/>
+
+          <Route path="/state" element={<StateListPage/>}/>
+          <Route path="/state/add" element={<AddStatePage/>}/>
+          <Route path="/state/edit/:id" element={<EditStatePage/>}/>
+
+          <Route path="/cities" element={<CitiesListPage/>}/>
+          <Route path="/cities/add" element={<AddCitiesPage/>}/>
+          <Route path="/cities/edit/:id" element={<EditCitiesPage/>}/>
+
+
+          
+        </Route>
           
          
         </Route>

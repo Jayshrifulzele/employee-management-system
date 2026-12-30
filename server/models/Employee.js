@@ -36,16 +36,19 @@ const employeeSchema = new mongoose.Schema(
       default: "",
     },
     
-    country: {
-      type: String,
+    countryId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Country",
       required: true,
     },
-    state: {
-      type: String,
+    stateId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "State",
       required: true,
     },
-    city: {
-      type: String,
+    cityId: {
+       type: mongoose.Schema.Types.ObjectId,
+       ref: "Cities",
       required: true,
     },
   },

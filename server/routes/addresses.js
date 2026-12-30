@@ -14,6 +14,25 @@ router.get("/", async (req, res) => {
   }
 });
 
+// GET: one address by id
+router.get("/:id", async (req, res) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(400).json({ message: "Invalid address ID" });
+    }
+
+    const address = await Address.findById(req.params.id);
+
+    if (!address) {
+      return res.status(404).json({ message: "Address not found" });
+    }
+
+    res.json(address);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
 // POST: Add new address 
 router.post("/", async (req, res) => {
   try {
@@ -25,7 +44,7 @@ router.post("/", async (req, res) => {
 });
 
 // PUT: Address update 
-router.put("/:id", async (req, res) => {
+router.post("/:id", async (req, res) => {
   try {
     if (!mongoose.isValidObjectId(req.params.id)) {
       return res.status(400).json({ message: "Invalid address ID" });

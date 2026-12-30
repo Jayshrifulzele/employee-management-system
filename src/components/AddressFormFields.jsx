@@ -1,6 +1,8 @@
 
 import React from "react";
-import { locationData, getStates, getCities,} from "../utils/locationData";
+import { useCountries } from "../hooks/useCountry";
+import { useStates } from "../hooks/useStates";
+import { useCities } from "../hooks/useCities";
 
 const fields = [
   {
@@ -11,20 +13,19 @@ const fields = [
     placeholder: "House no, street name",
   },
   {
-    name: "country",
+    name: "countryId",
     label: "Country",
     componentType: "select",
     placeholder: "Select country",
-    options: Object.keys(locationData),
   },
   {
-    name: "state",
+    name: "stateId",
     label: "State",
     componentType: "select",
     placeholder: "Select state",
   },
   {
-    name: "city",
+    name: "cityId",
     label: "City",
     componentType: "select",
     placeholder: "Select city",
@@ -40,79 +41,42 @@ const fields = [
   },
 ];
 
-function AddressFormFields({ formData, errors, onFieldChange, employeeOptions,}) {
-  // Generate dropdown options from the current selection
-  const stateOptions = getStates(formData.country);
-    console.log("stateOptions",stateOptions)
+function AddressFormFields({
+  formData,
+  errors,
+  onFieldChange,
+  employeeOptions,
+}) {
+  const { countries } = useCountries();
+  const { states } = useStates();
+  const { cities } = useCities();
 
-  const cityOptions = getCities(
-    formData.country,
-    formData.state
+  const filteredStates = states.filter(
+    (state) => state.countryId === formData.countryId
   );
 
-  console.log("cityOptions",cityOptions)
+  const filteredCities = cities.filter(
+    (city) => city.stateId === formData.stateId
+  );
 
-  // Render the appropriate control for each field
-  const renderFieldControl = (field) => {
-    if (field.componentType === "select") {
-      let options = field.options || [];
+  const getOptions = (name) => {
+    if (name === "countryId") return countries;
+    if (name === "stateId") return filteredStates;
+    if (name === "cityId") return filteredCities;
+    return [];
+  };
 
-      if (field.name === "state") {
-        options = stateOptions;
-      }
+  const handleSelectChange = (name, value) => {
+    onFieldChange(name, value);
 
-      if (field.name === "city") {
-        options = cityOptions;
-      }
-
-      return (
-        <select
-          className="form-control"
-          value={formData[field.name] || ""}
-          onChange={(e) => {
-            const value = e.target.value;
-
-            onFieldChange(field.name, value);
-
-            // Reset dependent fields when a parent changes
-            if (field.name === "country") {
-              onFieldChange("state", "");
-              onFieldChange("city", "");
-            }
-
-            if (field.name === "state") {
-              onFieldChange("city", "");
-            }
-          }}
-          disabled={
-            (field.name === "state" && !formData.country) ||
-            (field.name === "city" && !formData.state)
-          }
-        >
-          <option value="">{field.placeholder}</option>
-
-          {options.map((option) => (
-            <option key={option} value={option}>
-              {option}
-            </option>
-          ))}
-        </select>
-      );
+    if (name === "countryId") {
+      onFieldChange("stateId", "");
+      onFieldChange("cityId", "");
     }
 
-    return (
-      <input
-        type={field.type}
-        className="form-control"
-        placeholder={field.placeholder}
-        maxLength={field.maxLength}
-        inputMode={field.inputMode}
-        value={formData[field.name] || ""}
-        onChange={(e) =>
-          onFieldChange(field.name, e.target.value)
-        }
-      />
-    );
+    if (name === "stateId") {
+      onFieldChange("cityId", "");
+    }
   };
 
   return (
@@ -129,10 +93,8 @@ function AddressFormFields({ formData, errors, onFieldChange, employeeOptions,})
         {/* Employee dropdown */}
         <div>
           <div className="d-flex align-items-center">
-            <label
-              className="fw-semibold me-2 mb-0"
-              style={{ minWidth: "120px" }}
-            >
+            <label className="fw-semibold me-2 mb-0"
+              style={{ minWidth: "120px" }}>
               Employee
             </label>
 
@@ -160,18 +122,48 @@ function AddressFormFields({ formData, errors, onFieldChange, employeeOptions,})
           )}
         </div>
 
-        {/* Render all configured fields */}
+        {/* Dynamic fields */}
         {fields.map((field) => (
           <div key={field.name}>
             <div className="d-flex align-items-center">
-              <label
-                className="fw-semibold me-2 mb-0"
-                style={{ minWidth: "120px" }}
-              >
+              <label className="fw-semibold me-2 mb-0"
+                style={{ minWidth: "120px" }}>
                 {field.label}
               </label>
 
-              {renderFieldControl(field)}
+              {field.componentType === "select" ? (
+                <select
+                  className="form-control"
+                  value={formData[field.name] ?? ""}
+                  disabled={
+                    (field.name === "stateId" && !formData.countryId) ||
+                    (field.name === "cityId" && !formData.stateId)
+                  }
+                  onChange={(e) =>
+                    handleSelectChange(field.name, e.target.value)
+                  }
+                >
+                  <option value="">{field.placeholder}</option>
+
+                  {getOptions(field.name).map((opt) => (
+                    <option key={opt.id} value={opt.id}>
+                      {opt.name}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <input
+                  className="form-control"
+                  type={field.type}
+                  placeholder={field.placeholder}
+                  value={formData[field.name] ?? ""}
+                  maxLength={field.maxLength}
+                  inputMode={field.inputMode}
+                  onChange={(e) =>
+                    onFieldChange(field.name, e.target.value)
+                  }
+                />
+              )}
             </div>
 
             {errors[field.name] && (

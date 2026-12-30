@@ -9,9 +9,9 @@ import { useTranslation } from 'react-i18next'
 const emptyForm = {
     employeeId: "",
     street: "",
-    country: "",
-    state: "",
-    city: "",
+    countryId: "",
+    stateId: "",
+    cityId: "",
     pincode: ""
 }
 

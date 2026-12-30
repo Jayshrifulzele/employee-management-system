@@ -271,7 +271,7 @@ function EmployeeTable({ employees, sortOrder, sortByField, onDelete }) {
                 {thSortable("salary", t('salary'), "text-end")}
                 {thSortable("email", t('email'))}
                 {thSortable("department", t('department'))}
-                {thSortable("country", t('country'))}
+                {thSortable("cities", t('cities'))}
                 {thSortable("state", t('state'))}
                 {thSortable("city", t('city'))}
               </tr>
@@ -299,7 +299,7 @@ function EmployeeTable({ employees, sortOrder, sortByField, onDelete }) {
                     <td className="py-3 text-nowrap text-end fw-semibold">{formatCurrency(employee.salary)}</td>
                     <td className="py-3 text-secondary">{employee.email}</td>
                     <td className="py-3">{employee.department}</td>
-                    <td className="py-3">{employee.country}</td>
+                    <td className="py-3">{employee.cities}</td>
                     <td className="py-3">{employee.state}</td>
                     <td className="py-3">{employee.city}</td>
                   </tr>

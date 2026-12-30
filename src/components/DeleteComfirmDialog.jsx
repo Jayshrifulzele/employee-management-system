@@ -32,12 +32,11 @@ function DeleteComfirmDialog({ items, selectedIds, getLabel, onConfirm, singular
 
                     {/* BODY */}
                     <div className="modal-body px-4 py-4">
-                        <p className="text-secondary mb-3">
+                       <p className="text-secondary mb-3">
                             {selectedIds.length > 1
-                                ? t('deleteManyMessage')
-                                : t('deleteOneMessage')}
+                                ? `Are you sure you want to delete these ${plural}?`
+                                : `Are you sure you want to delete this ${singular}?`}
                         </p>
-
                         <ul
                             className="list-group"
                             style={{ maxHeight: "200px", overflowY: "auto" }}

@@ -1,14 +1,29 @@
 import React from 'react'
 import { departmentOptions } from '../utils/employeeValidators'
 import { useTranslation  } from 'react-i18next'
-import { locationData, getStates, getCities } from "../utils/locationData";
+// import { locationData, getStates, getCities } from "../utils/locationData";
+import { useCountries } from '../hooks/useCountry';
+import { useStates } from '../hooks/useStates';
+import { useCities} from '../hooks/useCities';
 
 function EmployeeFormFields({formData, onFieldChange, errors}) {
     const { t } = useTranslation();
+    const {countries} = useCountries();
+    const {states} = useStates();
+    const {cities} = useCities();
 
-    const countries = Object.keys(locationData);
-    const states = getStates(formData.country);
-    const cities = getCities(formData.country, formData.state);
+    // const countries = Object.keys(locationData);
+    // const states = getStates(formData.cities);
+    // const cities = getCities(formData.cities, formData.state);
+
+const filteredStates = states.filter(
+    (state) => state.countryId === formData.countryId
+);
+
+const filteredCities = cities.filter(
+    (city)=> city.stateId === formData.stateId
+);
+   
 
     const fields = [
         {name:"name", label:"name", type:"text", placeholder:"enterName"},
@@ -16,31 +31,31 @@ function EmployeeFormFields({formData, onFieldChange, errors}) {
         {name:"age", label:"age", type:"number", placeholder:"autoFromDob", readOnly:true},
         {name:"salary", label:"salary", type:"number", placeholder:"enterMonthlySalary"},
         {name:"email", label:"email", type:"email", placeholder:"name@gmail.com"},
-        {name:"country", label:"country", componentType:"select", placeholder:"Select country"},
-        {name:"state", label:"state", componentType:"select", placeholder:"Select state"},
-        {name:"city", label:"city", componentType:"select", placeholder:"Select city"},
+        {name:"countryId", label:"country", componentType:"select", placeholder:"Select country"},
+        {name:"stateId", label:"state", componentType:"select", placeholder:"Select state"},
+        {name:"cityId", label:"city", componentType:"select", placeholder:"Select city"},
     ];
 
-    // Select box options: country/state/city 
+    // Select box options: cities/state/city 
     const getOptions = (name) => {
-        if (name === "country") return countries;
-        if (name === "state") return states;
-        if (name === "city") return cities;
-        return [];
-    };
+    if (name === "countryId") return countries;
+    if (name === "stateId") return filteredStates;
+    if (name === "cityId") return filteredCities;
+    return [];
+};
 
-   
-    const handleSelectChange = (name, value) => {
-        onFieldChange(name, value);
+const handleSelectChange = (name, value) => {
+    onFieldChange(name, value);
 
-        if (name === "country") {
-            onFieldChange("state", "");
-            onFieldChange("city", "");
-        }
-        if (name === "state") {
-            onFieldChange("city", "");
-        }
-    };
+    if (name === "countryId") {
+        onFieldChange("stateId", "");
+        onFieldChange("cityId", "");
+    }
+
+    if (name === "stateId") {
+        onFieldChange("cityId", "");
+    }
+};
 
     return (
         <div className='card shadow-sm p-4'>
@@ -66,16 +81,16 @@ function EmployeeFormFields({formData, onFieldChange, errors}) {
                                 className="form-control"
                                 value={formData[field.name] ?? ""}
                                 disabled={
-                                    (field.name === "state" && !formData.country) ||
-                                    (field.name === "city" && !formData.state)
+                                    (field.name === "stateId" && !formData.countryId) ||
+                                    (field.name === "cityId" && !formData.stateId)
                                 }
                                 onChange={(e) => handleSelectChange(field.name, e.target.value)}
                             >
                                 <option value="">{field.placeholder}</option>
 
                                 {getOptions(field.name).map((opt) => (
-                                    <option key={opt} value={opt}>
-                                        {opt}
+                                    <option key={opt.id} value={opt.id}>
+                                        {opt.name}
                                     </option>
                                 ))}
                             </select>

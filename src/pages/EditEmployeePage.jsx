@@ -14,18 +14,24 @@ function EditEmployeePage() {
 
     const { getEmployeeById, editEmployee } = useEmployee();
 
-    const existingEmployee = getEmployeeById(id);
+    const [existingEmployee, setExistingEmployee] = useState(null);
+    const [loading, setLoading] = useState(true);
 
     const [formData, setFormData] = useState({});
     const [errors, setErrors] = useState({});
     const [submitError, setSubmitError] = useState("");
     const [saving, setSaving] = useState(false);
 
+    // Page khulte hi employee lao: GET /api/employees/:id
     useEffect(() => {
-        if (existingEmployee) {
-            setFormData(existingEmployee);
-        }
-    }, [existingEmployee]);
+        getEmployeeById(id)
+            .then((employee) => {
+                setExistingEmployee(employee);
+                setFormData(employee);
+            })
+            .catch(() => setExistingEmployee(null))
+            .finally(() => setLoading(false));
+    }, [id, getEmployeeById]);
 
     const handleFieldChange = (name, value) => {
         setSubmitError("");
@@ -80,6 +86,10 @@ function EditEmployeePage() {
             setSaving(false);
         }
     };
+
+    if (loading) {
+        return <p className="text-center text-muted py-5">Loading...</p>;
+    }
 
     if (!existingEmployee) {
         return (

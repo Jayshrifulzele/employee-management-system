@@ -1,5 +1,4 @@
-
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { API_URL as API_BASE_URL } from "../config";
 
@@ -104,7 +103,7 @@ export function useCrudList(storageKey, numericFields = []) {
       const { id, _id, ...formData } = updatedItem;   //object destructuring and the rest operator.
 
       const response = await fetch(`${API_URL}/${id}`, {
-        method: "PUT",
+        method: "POST",
         headers: getAuthHeaders(),
         body: JSON.stringify(formData),
       });
@@ -177,8 +176,15 @@ export function useCrudList(storageKey, numericFields = []) {
     }
   };
 
-  const getItemById = (id) =>
-    items.find((item) => String(item.id) === String(id));
+  // Ek item seedha server se lana: GET /api/<storageKey>/:id
+  const getItemById = useCallback(async (id) => {  
+    const response = await fetch(`${API_URL}/${id}`, {   //GET /api/employees/:id
+      headers: getAuthHeaders(),
+    });
+
+    const data = await checkResponse(response);
+    return normalizeItem(data);
+  }, [API_URL]);
 
   // Sort items
   const sortByField = (field) => {

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useAddress } from '../hooks/useAddress'
 import { useEmployee } from '../hooks/useEmployee'
@@ -11,8 +11,25 @@ function ViewAddressPage() {
     const { getAddressById } = useAddress();
     const { getEmployeeById } = useEmployee();
 
-    const address = getAddressById(id);
-    const employee = address ? getEmployeeById(address.employeeId) : null;
+    const [address, setAddress] = useState(null);
+    const [employee, setEmployee] = useState(null);
+    const [loading, setLoading] = useState(true);
+
+    // Page khulte hi address lao (GET /api/addresses/:id), phir uska employee (GET /api/employees/:id)
+    useEffect(() => {
+        getAddressById(id)
+            .then((data) => {
+                setAddress(data);
+                return getEmployeeById(data.employeeId);
+            })
+            .then(setEmployee)
+            .catch(() => {})   // employee na mile to naam "-" dikhega
+            .finally(() => setLoading(false));
+    }, [id, getAddressById, getEmployeeById]);
+
+    if (loading) {
+        return <p className="text-center text-muted py-5">Loading...</p>;
+    }
 
     if (!address) {
         return (
@@ -41,7 +58,7 @@ function ViewAddressPage() {
         ["Street", address.street],
         ["City", address.city],
         ["State", address.state],
-        ["Country", address.country],
+        ["cities", address.cities],
         ["Pincode", address.pincode]
     ];
 

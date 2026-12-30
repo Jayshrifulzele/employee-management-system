@@ -74,19 +74,19 @@ export const validateDepartment = (val) => {
 }
 
 export const validateCountry = (val) => {
-    if (!val || !val.trim()) return "Please select country";
+    if (!val) return "Please select country";
     return null;
-}
+};
 
 export const validateState = (val) => {
-    if (!val || !val.trim()) return "Please select state";
+    if (!val) return "Please select state";
     return null;
-}
+};
 
 export const validateCity = (val) => {
-    if(!val || !val.trim()) return "please select city";
+    if (!val) return "Please select city";
     return null;
-}
+};
 
 export const validateEmployee = (formData) => ({
     name: validateName(formData.name),
@@ -95,7 +95,7 @@ export const validateEmployee = (formData) => ({
     salary: validateSalary(formData.salary),
     email: validatedEmail(formData.email),
     department: validateDepartment(formData.department),
-    country: validateCountry(formData.country),
-    state: validateState(formData.state),
-    city: validateCity(formData.city)
+    countryId: validateCountry(formData.countryId),
+    stateId: validateState(formData.stateId),
+    cityId: validateCity(formData.cityId)
 });

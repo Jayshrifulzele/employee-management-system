@@ -51,7 +51,7 @@ function MyProfilePage() {
     { label: "Date of birth", value: employee.dob, icon: "bi-calendar3" },
     { label: "Age", value: employee.age, icon: "bi-hourglass-split" },
     { label: "Salary", value: formatCurrency(employee.salary), icon: "bi-wallet2" },
-    { label: "Country", value: employee.country, icon: "bi-globe" },
+    { label: "cities", value: employee.cities, icon: "bi-globe" },
     { label: "State", value: employee.state, icon: "bi-map" },
     { label: "City", value: employee.city, icon: "bi-geo-alt" },
   ];
@@ -125,7 +125,7 @@ function MyProfilePage() {
                   <div>
                     <div className="fw-semibold">{a.street}</div>
                     <div className="text-secondary small">
-                      {a.city}, {a.state}, {a.country} - {a.pincode}
+                      {a.city}, {a.state}, {a.cities} - {a.pincode}
                     </div>
                   </div>
                 </li>
